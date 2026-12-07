@@ -6,6 +6,7 @@
 <title>Mój magazyn</title>
 <meta name="claude:search" content="A simple phone app in Polish for tracking furniture and decor items for resale: items for sale, items waiting to be shipped, sold items and profit, with animated charts. Large buttons, photos and a sticker number per item to avoid shipping the wrong piece. Works like a small stock and shipping notebook with a dashboard.">
 <meta name="theme-color" content="#0e3a57">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -656,6 +657,9 @@ function demoItems(){
     out.push(it)});
   return out;
 }
+
+/* ---------- install as app (works offline) ---------- */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ---------- start ---------- */
 (async()=>{
